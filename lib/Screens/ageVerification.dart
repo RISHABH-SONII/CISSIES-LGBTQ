@@ -1264,32 +1264,6 @@ class _AgeVerificationScreenState extends State<AgeVerificationScreen> {
               SizedBox(height: 8.0),
               InkWell(
                 onTap: () {
-                  selectedEmail = "helpline@prawnstarwannabe.com";
-                  if (file.path != null) {
-                    MailOpener.openGmailCompose(
-                      email: selectedEmail!, // Pass the selected email
-                      subject: "Age Verification",
-                      body:
-                          "Please find my age verification screenshot attached with other documents",
-                      attachmentPath: file.path,
-                    );
-                  }
-                },
-                child: Text(
-                  "helpline@prawnstarwannabe.com",
-                  style: TextStyle(
-                      decoration: TextDecoration.underline,
-                      color: Colors.blueAccent,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      fontFamily: "Poppins-Regular"),
-                ),
-              ),
-              Center(
-                child: Text("----- or -----"),
-              ),
-              InkWell(
-                onTap: () {
                   selectedEmail = "nextgendates@gmail.com";
                   if (file.path != null) {
                     MailOpener.openGmailCompose(

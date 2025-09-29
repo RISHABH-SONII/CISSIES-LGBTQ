@@ -415,26 +415,20 @@ class _WelcomeState extends State<Welcome> {
                             );
                           }
                         } else {
+                          List<CameraDescription> cameras =
+                              await availableCameras();
+                          CameraDescription frontCamera = cameras.firstWhere(
+                            (camera) =>
+                                camera.lensDirection ==
+                                CameraLensDirection.front,
+                          );
                           Navigator.push(
                             context,
                             CupertinoPageRoute(
-                              builder: (context) => UserName(),
+                              builder: (context) =>
+                                  AgeVerificationScreen(frontCamera),
                             ),
                           );
-                          // List<CameraDescription> cameras =
-                          //     await availableCameras();
-                          // CameraDescription frontCamera = cameras.firstWhere(
-                          //   (camera) =>
-                          //       camera.lensDirection ==
-                          //       CameraLensDirection.front,
-                          // );
-                          // Navigator.push(
-                          //   context,
-                          //   CupertinoPageRoute(
-                          //     builder: (context) =>
-                          //         AgeVerificationScreen(frontCamera),
-                          //   ),
-                          // );
                         }
                       },
                     ),
